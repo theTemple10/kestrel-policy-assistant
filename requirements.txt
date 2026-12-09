@@ -9,3 +9,4 @@ numpy==2.5.5
 openai==3.66.0
 httpx==0.29.0
 PyYAML==6.0.4
+py_rust_stemmers==0.1.8

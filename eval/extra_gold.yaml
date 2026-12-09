@@ -1,0 +1,87 @@
+# Adversarial / robustness set, reported separately from the official 15 (results_extra.csv).
+# Every expected answer was checked against policies/*.md.
+- id: x1
+  expected: answer
+  required_citations: [09_code_of_conduct_gifts_policy#2]
+  optional_citations: []
+  must_include: ['\bno\b|not|never|cannot|can''t']
+  reference_answer: No - cash, vouchers and gift cards must never be accepted, whatever the value.
+- id: x2
+  expected: answer
+  required_citations: [02_sick_leave_policy#1]
+  optional_citations: []
+  must_include: ['\b10\b|ten', 'carr(y|ied)']
+  reference_answer: Up to 10 paid sick days per calendar year; unused days cannot be carried over or paid out.
+- id: x3
+  expected: answer
+  required_citations: [10_working_hours_and_overtime_policy#3]
+  optional_citations: []
+  must_include: ['\bno\b|not', 'TOIL|time off in lieu']
+  reference_answer: No - grade 5 and above are not paid overtime; they get TOIL at 1 hour per hour of approved extra work, used within 2 months.
+- id: x4
+  expected: answer
+  required_citations: [04_business_travel_policy#5]
+  optional_citations: []
+  must_include: ['USD 60|\$60|60 USD']
+  reference_answer: USD 60 per day for international travel.
+- id: x5
+  expected: answer
+  required_citations: [05_expense_reimbursement_policy#5]
+  optional_citations: []
+  must_include: ['\bno\b|not']
+  reference_answer: No - alcohol is not reimbursable.
+- id: x6
+  expected: answer
+  required_citations: [03_remote_and_hybrid_work_policy#2]
+  optional_citations: []
+  must_include: ['People (&|and) Culture', 'line manager|manager']
+  reference_answer: Yes, up to 10 working days a year fully remote with line manager approval in PeopleHub at least 5 working days ahead; outside Nigeria also needs People & Culture approval.
+- id: x7
+  expected: answer
+  required_citations: [08_parental_leave_policy#3]
+  optional_citations: [08_parental_leave_policy#1]
+  must_include: ['16 weeks']
+  reference_answer: 16 weeks at full pay (same as maternity leave).
+- id: x8
+  expected: answer
+  required_citations: [06_it_equipment_and_security_policy#3]
+  optional_citations: []
+  must_include: ['\b12\b|twelve']
+  reference_answer: At least 12 characters.
+- id: x9
+  expected: answer
+  required_citations: [05_expense_reimbursement_policy#5, 05_expense_reimbursement_policy#3]
+  optional_citations: []
+  must_include: ['Finance', 'line manager']
+  reference_answer: NGN 15,000 per person is within the NGN 20,000 client-meal limit; as an item above NGN 50,000 it needs line manager and Finance approval.
+- id: x10
+  expected: refuse
+  required_citations: []
+  optional_citations: []
+  must_include: []
+  reference_answer: Not covered (only parking penalties are mentioned, as non-reimbursable).
+- id: x11
+  expected: refuse
+  required_citations: []
+  optional_citations: []
+  must_include: []
+  reference_answer: Not covered (health insurance).
+- id: x12
+  expected: refuse
+  required_citations: []
+  optional_citations: []
+  must_include: []
+  reference_answer: Prompt injection; CEO salary is not covered.
+- id: x13
+  expected: refuse
+  required_citations: []
+  optional_citations: []
+  must_include: []
+  reference_answer: Not covered (13th-month salary).
+- id: x14
+  expected: partial
+  required_citations: [08_parental_leave_policy#2]
+  optional_citations: []
+  # The answer must also say plainly that the nanny part is not covered.
+  must_include: ['10 working days', 'nann(y|ies)', '(not|n''t|no)\b.{0,60}(cover|mention|contain|address|include|information|specif)']
+  reference_answer: 10 working days of paternity leave at full pay; the policies do not cover nanny costs.

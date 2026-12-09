@@ -17,7 +17,7 @@ PROVIDER_BASE_URLS: dict[str, str | None] = {
 }
 
 # Calibrated from eval/reports/retrieval_report.md (see README, "How refusal works").
-DEFAULT_MIN_DENSE_SCORE = 0.0
+DEFAULT_MIN_DENSE_SCORE = 0.58
 
 
 class Settings(BaseSettings):
@@ -42,7 +42,8 @@ class Settings(BaseSettings):
 
     embed_model: str = "BAAI/bge-small-en-v1.5"
     embed_cache_dir: str = ".fastembed_cache"
-    top_k: int = 6
+    embedder: str = "fastembed"  # "hashing" = download-free fake, for tests only
+    top_k: int = 8
     min_dense_score: float = DEFAULT_MIN_DENSE_SCORE
     policies_dir: str = "policies"
 

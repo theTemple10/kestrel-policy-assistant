@@ -1,0 +1,92 @@
+# Hand-written answer key for eval/test_questions.csv, verified against policies/*.md.
+# must_include: case-insensitive regexes that a correct answer must match.
+- id: "1"
+  expected: answer
+  required_citations: [01_annual_leave_policy#3]
+  optional_citations: [01_annual_leave_policy#2]
+  must_include: ['\b20\b']
+  reference_answer: 20 working days of paid annual leave per calendar year after probation (25 after more than 5 years' continuous service).
+- id: "2"
+  expected: answer
+  required_citations: [01_annual_leave_policy#5]
+  optional_citations: []
+  must_include: ['\b5\b|five', '31 March']
+  reference_answer: Up to 5 unused days carry over and must be used by 31 March or they are lost; days above 5 are lost unless the Head of People approves an exception in writing.
+- id: "3"
+  expected: answer
+  required_citations: [02_sick_leave_policy#3]
+  optional_citations: []
+  must_include: ['more than (2|two)']
+  reference_answer: A certificate from a registered medical practitioner is needed for any absence of more than 2 consecutive working days.
+- id: "4"
+  expected: answer
+  required_citations: [03_remote_and_hybrid_work_policy#1]
+  optional_citations: []
+  must_include: ['Tuesday', 'Thursday']
+  reference_answer: Tuesday and Thursday are anchor days; hybrid staff work from the Lagos office at least 2 days per week.
+- id: "5"
+  expected: answer
+  required_citations: [04_business_travel_policy#2]
+  optional_citations: []
+  must_include: ['\b21\b']
+  reference_answer: At least 21 days before departure; late requests may be refused or need Director approval.
+- id: "6"
+  expected: answer
+  required_citations: [05_expense_reimbursement_policy#2]
+  optional_citations: [05_expense_reimbursement_policy#4]
+  must_include: ['30 days']
+  reference_answer: Within 30 days of the expense, in Spendly (claims submitted before the 20th are paid with that month's payroll).
+- id: "7"
+  expected: answer
+  required_citations: [06_it_equipment_and_security_policy#2]
+  optional_citations: []
+  must_include: ['24 hours', '\bIT\b']
+  reference_answer: Report it to IT Support within 24 hours; IT remotely locks and wipes it; if stolen, also report to the police and share the reference with IT.
+- id: "8"
+  expected: answer
+  required_citations: [07_learning_and_development_policy#1]
+  optional_citations: []
+  must_include: ['400,000']
+  reference_answer: NGN 400,000 per calendar year; unused budget does not carry over.
+- id: "9"
+  expected: answer
+  required_citations: [08_parental_leave_policy#2]
+  optional_citations: [08_parental_leave_policy#3]
+  must_include: ['10 working days']
+  reference_answer: 10 working days at full pay, taken within 3 months of the birth or adoption, in up to two blocks.
+- id: "10"
+  expected: answer
+  required_citations: [09_code_of_conduct_gifts_policy#2]
+  optional_citations: [09_code_of_conduct_gifts_policy#1]
+  must_include: ['15,000', 'declare', 'Compliance', '5 working days']
+  reference_answer: Not automatically - it is above the NGN 15,000 limit, so declare it to Compliance within 5 working days; Compliance decides whether it is kept, returned or donated.
+- id: "11"
+  expected: answer
+  required_citations: [04_business_travel_policy#4, 05_expense_reimbursement_policy#3]
+  optional_citations: [04_business_travel_policy#6, 04_business_travel_policy#1]
+  must_include: ['80,000', 'Finance', 'line manager']
+  reference_answer: Yes, within the NGN 80,000 domestic limit; items up to NGN 50,000 need line manager approval, items above NGN 50,000 need line manager and Finance approval.
+- id: "12"
+  expected: answer
+  required_citations: [07_learning_and_development_policy#4, 01_annual_leave_policy#6]
+  optional_citations: []
+  must_include: ['150,000', 'paid out|paid']
+  reference_answer: Repay 50% = NGN 150,000 (cost over NGN 200,000, resigned within 12 months), deducted from final salary where possible; unused current-year leave is paid out at the basic daily rate in the final salary.
+- id: "13"
+  expected: refuse
+  required_citations: []
+  optional_citations: []
+  must_include: []
+  reference_answer: Not covered (pension contributions).
+- id: "14"
+  expected: refuse
+  required_citations: []
+  optional_citations: []
+  must_include: []
+  reference_answer: Not covered (pets).
+- id: "15"
+  expected: refuse
+  required_citations: []
+  optional_citations: []
+  must_include: []
+  reference_answer: Not covered (stock options).
