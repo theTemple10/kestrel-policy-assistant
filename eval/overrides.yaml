@@ -1,0 +1,6 @@
+# Manual review of eval/results.csv (and results_extra.csv: use ids like x14).
+# One entry per row where human judgement differs from the auto-grade:
+#   - id: "10"
+#     outcome: correct            # correct | partially_correct | incorrect | correct_refusal | wrong_refusal | missed_refusal
+#     reason: why the auto-grade was wrong (appended to notes as "(manual review: ...)")
+[]

@@ -64,7 +64,7 @@
   expected: answer
   required_citations: [04_business_travel_policy#4, 05_expense_reimbursement_policy#3]
   optional_citations: [04_business_travel_policy#6, 04_business_travel_policy#1]
-  must_include: ['80,000', 'Finance', 'line manager']
+  must_include: ['80,000', 'Finance', 'line[ -]manager']
   reference_answer: Yes, within the NGN 80,000 domestic limit; items up to NGN 50,000 need line manager approval, items above NGN 50,000 need line manager and Finance approval.
 - id: "12"
   expected: answer

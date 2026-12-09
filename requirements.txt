@@ -5,7 +5,9 @@ pydantic==2.14.4
 pydantic-settings==2.16.4
 fastembed==0.9.1
 rank-bm25==0.2.2
-numpy==2.5.5
+numpy==2.5.5; python_version >= "3.12"
+# numpy 2.5 dropped Python 3.11; 2.4.6 is the newest release for 3.11 (verified in python:3.11-slim)
+numpy==2.4.6; python_version < "3.12"
 openai==3.66.0
 httpx==0.29.0
 PyYAML==6.0.4

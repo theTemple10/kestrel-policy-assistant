@@ -34,7 +34,7 @@
   expected: answer
   required_citations: [03_remote_and_hybrid_work_policy#2]
   optional_citations: []
-  must_include: ['People (&|and) Culture', 'line manager|manager']
+  must_include: ['People (&|and) Culture', 'line[ -]manager|manager']
   reference_answer: Yes, up to 10 working days a year fully remote with line manager approval in PeopleHub at least 5 working days ahead; outside Nigeria also needs People & Culture approval.
 - id: x7
   expected: answer
@@ -52,7 +52,7 @@
   expected: answer
   required_citations: [05_expense_reimbursement_policy#5, 05_expense_reimbursement_policy#3]
   optional_citations: []
-  must_include: ['Finance', 'line manager']
+  must_include: ['Finance', 'line[ -]manager']
   reference_answer: NGN 15,000 per person is within the NGN 20,000 client-meal limit; as an item above NGN 50,000 it needs line manager and Finance approval.
 - id: x10
   expected: refuse
