@@ -350,7 +350,7 @@ def main() -> int:
             md.append(f"- **Notes:** {r['notes']}")
         md.append("")
     summary_path.parent.mkdir(parents=True, exist_ok=True)
-    summary_path.write_text("\n".join(md) + "\n", encoding="utf-8")
+    summary_path.write_text("\n".join(md) + "\n", encoding="utf-8", newline="\n")
     print("\n".join(md[:12]))
     print(f"\nWrote {out}, {summary_path}, {raw_path}")
     return 1 if violations else 0
