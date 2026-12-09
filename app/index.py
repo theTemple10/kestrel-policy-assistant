@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import logging
+import os
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -63,6 +64,14 @@ class FastEmbedder:
     """Local ONNX embeddings via fastembed. bge's query instruction is applied by query_embed."""
 
     def __init__(self, model_name: str, cache_dir: Path) -> None:
+        # Quiet, harmless first-download warnings from huggingface_hub (symlinks on Windows,
+        # unauthenticated requests). Must be set before fastembed/huggingface_hub is imported.
+        for var, value in (
+            ("HF_HUB_DISABLE_SYMLINKS_WARNING", "1"),
+            ("HF_HUB_VERBOSITY", "error"),
+            ("HF_HUB_DISABLE_TELEMETRY", "1"),
+        ):
+            os.environ.setdefault(var, value)
         from fastembed import TextEmbedding  # imported lazily: heavy
 
         self.name = model_name

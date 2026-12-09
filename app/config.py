@@ -23,7 +23,7 @@ DEFAULT_MIN_DENSE_SCORE = 0.58
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         env_file=ROOT_DIR / ".env",
-        env_file_encoding="utf-8",
+        env_file_encoding="utf-8-sig",  # tolerate a BOM (older Notepad)
         extra="ignore",
         case_sensitive=False,
     )

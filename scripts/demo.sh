@@ -3,7 +3,10 @@
 #   ./scripts/demo.sh [base-url]
 set -u
 BASE_URL="${1:-http://localhost:8000}"
-PY=$(command -v python3 || command -v python)
+# First interpreter that actually runs (on Windows, "python3" can be a Microsoft Store stub).
+PY=""
+for c in python3 python; do "$c" -c 'import sys' >/dev/null 2>&1 && { PY=$c; break; }; done
+[ -n "$PY" ] || { echo "Python is required (python3 or python)"; exit 1; }
 
 pretty() { if command -v jq >/dev/null 2>&1; then jq .; else "$PY" -m json.tool --no-ensure-ascii; fi; }
 step() { printf '\n\033[36m=== %s ===\033[0m\n' "$1"; }
