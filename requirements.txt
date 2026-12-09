@@ -1,0 +1,11 @@
+# Direct runtime dependencies, pinned to the versions actually installed (pip freeze).
+fastapi==0.166.0
+uvicorn==0.56.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+fastembed==0.9.1
+rank-bm25==0.2.2
+numpy==2.5.5
+openai==3.66.0
+httpx==0.29.0
+PyYAML==6.0.4
