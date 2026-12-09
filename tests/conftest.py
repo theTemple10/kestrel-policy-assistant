@@ -50,3 +50,27 @@ def make_pipeline(settings, corpus, index):
         return Pipeline(s, corpus, index, llm if llm is not None else FakeLLM())
 
     return _make
+
+
+@pytest.fixture
+def make_client(settings, corpus, index):
+    """TestClient around a fresh app with an injected pipeline (lifespan runs on enter)."""
+    from fastapi.testclient import TestClient
+
+    from app.main import create_app
+
+    clients = []
+
+    def _make(llm=None, configured: bool = True, **overrides) -> TestClient:
+        s = settings.model_copy(update=overrides) if overrides else settings
+        fake = llm if llm is not None else FakeLLM()
+        pipeline = Pipeline(s, corpus, index, fake if configured else None)
+        client = TestClient(create_app(pipeline), raise_server_exceptions=False)
+        client.__enter__()
+        client.fake_llm = fake
+        clients.append(client)
+        return client
+
+    yield _make
+    for c in clients:
+        c.__exit__(None, None, None)
