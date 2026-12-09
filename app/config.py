@@ -33,11 +33,15 @@ class Settings(BaseSettings):
     log_level: str = "INFO"
 
     llm_provider: str = "groq"
-    llm_model: str = "llama-3.3-70b-versatile"
+    # llama-3.3-70b-versatile was retired on Groq (checked via GET /models on 2026-12-09).
+    llm_model: str = "openai/gpt-oss-120b"
     llm_base_url: str | None = None
     groq_api_key: str | None = None
     openai_api_key: str | None = None
     llm_timeout_s: float = 20.0
+    # Reasoning models (gpt-oss) spend completion tokens on reasoning, so leave headroom.
+    llm_max_tokens: int = 2000
+    llm_reasoning_effort: str | None = None  # low|medium|high; sent only when set
     request_budget_s: float = 50.0
 
     embed_model: str = "BAAI/bge-small-en-v1.5"
@@ -47,7 +51,7 @@ class Settings(BaseSettings):
     min_dense_score: float = DEFAULT_MIN_DENSE_SCORE
     policies_dir: str = "policies"
 
-    @field_validator("llm_base_url", "groq_api_key", "openai_api_key", mode="before")
+    @field_validator("llm_base_url", "groq_api_key", "openai_api_key", "llm_reasoning_effort", mode="before")
     @classmethod
     def _blank_to_none(cls, v: object) -> object:
         if isinstance(v, str) and not v.strip():
