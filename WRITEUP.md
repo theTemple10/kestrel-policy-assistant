@@ -1,5 +1,7 @@
 # Write-up: Kestrel Nova Policy Q&A Assistant
 
+Demo video (3 min): <https://youtu.be/cmL-9godyJE>
+
 ## Approach in brief
 
 - **Ingestion.** Each policy is parsed into its numbered sections. Each section is split into **evidence units**, one bullet or one sentence copied verbatim from the file, with a stable ID such as `04-4-1`. A test checks that every unit is a literal substring of its source file.

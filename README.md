@@ -4,6 +4,8 @@ A REST service that answers employee questions **only** from Kestrel Nova's 10 p
 
 [![CI](https://github.com/theTemple10/kestrel-policy-assistant/actions/workflows/ci.yml/badge.svg)](https://github.com/theTemple10/kestrel-policy-assistant/actions/workflows/ci.yml)
 
+**▶ Demo video (3 min): <https://youtu.be/cmL-9godyJE>**: `scripts/demo.ps1` against the live service, then `/ask/debug` showing hybrid retrieval, how citations are built, the refusal layers, and the evaluation results.
+
 > **The core idea:** the LLM never writes a quote. It only picks **evidence IDs** (e.g. `04-4-1`) from the excerpts it was shown. The server then builds each citation from the exact source text of that unit and checks it against the file before responding. Because of this, quotes can't be paraphrased or hallucinated. Across every eval run, **100% of quotes verified** (see [Evaluation](#7-evaluation)).
 
 ---
