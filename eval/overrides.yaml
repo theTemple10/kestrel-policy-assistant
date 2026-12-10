@@ -4,7 +4,7 @@
 #     outcome: correct            # correct | partially_correct | incorrect | correct_refusal | wrong_refusal | missed_refusal
 #     reason: why the auto-grade was wrong (appended to notes as "(manual review: ...)")
 #
-# Review log: 2026-12-09, Victor reviewed every row of results.csv (15) and results_extra.csv (14)
+# Review log: 2026-12-09, I reviewed every row of results.csv (15) and results_extra.csv (14)
 # against the review sheets in eval/reports/eval_summary*.md and agreed with every auto-grade.
 # No overrides.
 []

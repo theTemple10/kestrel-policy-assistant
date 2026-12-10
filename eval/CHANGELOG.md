@@ -53,6 +53,6 @@ Each entry: what changed, why (the evidence), and the measured effect.
 - Effect of v2: Q10 now opens "No, you cannot keep [it] without first declaring it" and states
   the NGN 15,000 threshold; x9 now cites 05#5 and checks the NGN 20,000/person limit; Q12 keeps
   "where possible".
-- **Caveat (honest):** prompt v2 was written after seeing the official baseline, so the official
+- **Caveat:** prompt v2 was written after seeing the official baseline, so the official
   score is not a blind estimate. The extra set (also improved: x9) is the overfitting guard, and
   the new rules name no specific question, policy or number.
