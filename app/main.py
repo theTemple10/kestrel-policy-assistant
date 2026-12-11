@@ -1,4 +1,5 @@
-"""FastAPI app: GET /health, POST /ask (contract), POST /ask/debug (non-contract, debug only).
+"""FastAPI app: GET /health, POST /ask (contract), POST /ask/debug (non-contract, debug only),
+and a browser UI at GET / (non-contract, see app/ui.py).
 
 Every error body is {"error": "<short message>"}: FastAPI's default {"detail": [...]} bodies are
 replaced by custom handlers. A failure is never reported as 200 + answered:false.
@@ -20,6 +21,7 @@ from app.ingest import load_corpus
 from app.llm import LLMError
 from app.pipeline import Pipeline, build_llm
 from app.schemas import AskRequest, AskResponse, DebugAskResponse, HealthResponse
+from app.ui import router as ui_router
 
 log = logging.getLogger("app")
 
@@ -128,6 +130,9 @@ def create_app(pipeline: Pipeline | None = None) -> FastAPI:
             model=r.model,
         )
         return JSONResponse(content=payload.model_dump())
+
+    # Browser UI (not part of the contract): GET / and GET /ui/policies.
+    app.include_router(ui_router)
 
     return app
 

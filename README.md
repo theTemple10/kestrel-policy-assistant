@@ -100,6 +100,8 @@ A failure never returns `200` with `answered:false`, because that would look lik
 
 **Debug endpoint (not part of the contract).** `POST /ask/debug` takes the same body. It returns the normal response plus `retrieval` (each retrieved section with its dense, BM25 and RRF scores and ranks), `gate`, `evidence_ids_raw`, `dropped_ids`, `latency_ms` and `model`. `/ask` itself returns exactly the four contract fields.
 
+**Browser UI (not part of the contract).** Open <http://localhost:8000/> once the service is running. It is one static page ([app/static/index.html](app/static/index.html)), with no build step and no extra dependencies. Ask a question, and each citation opens its policy with the quoted text highlighted in its section. A refusal says which layer refused (the retrieval gate shows its score against the threshold), and an error is shown as an error, never as a refusal. The retrieved sections and their dense and BM25 scores are listed under each answer. The page uses `POST /ask/debug` and `GET /ui/policies` (the policy sections, for display). Neither of those, nor `GET /`, changes `/health` or `/ask`.
+
 **Demo scripts.** [scripts/demo.ps1](scripts/demo.ps1) (Windows) and [scripts/demo.sh](scripts/demo.sh) (macOS/Linux) run: health → a simple question → the multi-document question Q12 → the refusal Q14 → a 422.
 
 ---
@@ -301,7 +303,8 @@ CI runs the suite on Python 3.11 and 3.13.
 ## 10. Project structure
 
 ```
-app/            FastAPI service (see the module table above); cli.py = ask from the terminal
+app/            FastAPI service (see the module table above); cli.py = ask from the terminal;
+                ui.py + static/index.html = browser UI
 policies/       the 10 policy documents, unchanged
 eval/           gold.yaml + extra set, run_eval.py, retrieval_eval.py, overrides.yaml,
                 results.csv, results_extra.csv, CHANGELOG.md, reports/

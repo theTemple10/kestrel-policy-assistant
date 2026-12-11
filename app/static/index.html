@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kestrel Nova Policy Q&amp;A</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --panel: #ffffff;
+    --text: #1c2430;
+    --muted: #5b6676;
+    --line: #dde2e8;
+    --accent: #0f6e6e;
+    --accent-soft: #e3f1f0;
+    --ok: #17663a;
+    --ok-soft: #e4f3ea;
+    --warn: #8a5a00;
+    --warn-soft: #fbf0d9;
+    --err: #a32020;
+    --err-soft: #fbe5e5;
+    --mark: #ffe58a;
+    --radius: 10px;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12161c;
+      --panel: #1a2029;
+      --text: #e4e8ee;
+      --muted: #9aa5b4;
+      --line: #2c3542;
+      --accent: #4cc2bd;
+      --accent-soft: #173635;
+      --ok: #6fd39a;
+      --ok-soft: #173325;
+      --warn: #f0c060;
+      --warn-soft: #3a2f16;
+      --err: #ff8c8c;
+      --err-soft: #3d1c1c;
+      --mark: #6b5a12;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  header {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+  }
+  header h1 { margin: 0; font-size: 18px; }
+  header p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px;
+    padding: 20px 24px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 10px; }
+  label { display: block; font-weight: 600; margin-bottom: 6px; }
+  textarea {
+    width: 100%;
+    min-height: 84px;
+    resize: vertical;
+    padding: 10px 12px;
+    font: inherit;
+    color: inherit;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  textarea:focus, button:focus-visible, select:focus-visible, .cite:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+  .hint { color: var(--muted); font-size: 12px; }
+  button.primary {
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    border-radius: 8px;
+    padding: 9px 18px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  @media (prefers-color-scheme: dark) { button.primary { color: #0d1a1a; } }
+  button.primary:disabled { opacity: .55; cursor: default; }
+  .examples { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .examples button {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 4px 11px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .examples button:hover { border-color: var(--accent); color: var(--accent); }
+  #result { margin-top: 18px; }
+  .status {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .status.ok { background: var(--ok-soft); color: var(--ok); }
+  .status.refused { background: var(--warn-soft); color: var(--warn); }
+  .status.error { background: var(--err-soft); color: var(--err); }
+  .answer { font-size: 16px; margin: 0 0 6px; }
+  .why { color: var(--muted); font-size: 13px; margin: 0; }
+  .cites { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
+  .cite {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 9px 12px;
+    cursor: pointer;
+  }
+  .cite:hover, .cite[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+  .cite .where { font-size: 12px; font-weight: 600; color: var(--accent); }
+  .cite .quote { display: block; margin-top: 2px; }
+  .meta { color: var(--muted); font-size: 12px; margin-top: 12px; }
+  details { margin-top: 12px; font-size: 13px; }
+  summary { cursor: pointer; color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; margin-top: 8px; font-size: 12.5px; }
+  th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+  td.num { font-variant-numeric: tabular-nums; }
+  .loading { color: var(--muted); }
+  .source-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+  .source-head h2 { margin: 0; }
+  select {
+    font: inherit;
+    font-size: 13px;
+    color: inherit;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 4px 6px;
+    max-width: 60%;
+  }
+  #source { position: relative; max-height: calc(100vh - 170px); overflow: auto; }
+  @media (max-width: 900px) { #source { max-height: none; } }
+  .doc-title { font-size: 17px; margin: 0; }
+  .doc-code { color: var(--muted); font-size: 12px; margin: 0 0 12px; }
+  .section { padding: 8px 10px; border-radius: 8px; margin-bottom: 4px; }
+  .section.cited { background: var(--accent-soft); }
+  .section h3 { font-size: 14px; margin: 0 0 4px; }
+  .section p, .section ul { margin: 0 0 6px; }
+  .section ul { padding-left: 20px; }
+  mark { background: var(--mark); color: inherit; border-radius: 3px; padding: 0 1px; }
+  mark.active { outline: 2px solid var(--accent); }
+  .empty { color: var(--muted); }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 0 24px 20px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Kestrel Nova Policy Q&amp;A</h1>
+  <p>Answers come only from the 10 company policies. Every citation is quoted word for word from the policy text, and the assistant says so when the policies don't cover a question.</p>
+</header>
+
+<main>
+  <section class="panel" aria-labelledby="ask-title">
+    <h2 id="ask-title">Ask</h2>
+    <form id="ask-form">
+      <label for="question">Your question</label>
+      <textarea id="question" maxlength="1000" placeholder="e.g. What is the nightly hotel limit for domestic travel?" required></textarea>
+      <div class="row">
+        <span class="hint"><span id="count">0</span>/1000 · Enter to ask, Shift+Enter for a new line</span>
+        <button class="primary" id="ask-btn" type="submit">Ask</button>
+      </div>
+    </form>
+    <div class="examples" aria-label="Example questions">
+      <button type="button">What is the nightly hotel limit for domestic travel?</button>
+      <button type="button">How soon must I tell my manager I'm sick?</button>
+      <button type="button">Can I keep a gift worth NGN 25,000 from a supplier?</button>
+      <button type="button">Can I bring my dog to the office?</button>
+    </div>
+    <div id="result" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="source-title">
+    <div class="source-head">
+      <h2 id="source-title">Policy text</h2>
+      <label class="sr-only" for="doc-select">Browse a policy</label>
+      <select id="doc-select"><option value="">Browse a policy…</option></select>
+    </div>
+    <div id="source"><p class="empty">Select a citation to see it highlighted in its policy.</p></div>
+  </section>
+</main>
+
+<footer>Fictional documents created for a recruitment assessment. Kestrel Nova Ltd is not a real company.</footer>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const form = $("ask-form"), input = $("question"), btn = $("ask-btn");
+  const result = $("result"), source = $("source"), docSelect = $("doc-select");
+
+  let docs = {};            // doc_id -> {doc_id, title, policy_code, sections: [{number, title, body}]}
+  let lastCitations = [];   // citations from the latest answer
+
+  const escapeHtml = (s) => String(s)
+    .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;").replaceAll("'", "&#39;");
+  const bold = (s) => s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  const plain = (s) => String(s).replace(/\*\*/g, "");
+
+  // ---------------------------------------------------------------- policy text
+  fetch("/ui/policies")
+    .then((r) => r.ok ? r.json() : Promise.reject(r.status))
+    .then((data) => {
+      for (const d of data.documents) {
+        docs[d.doc_id] = d;
+        const opt = document.createElement("option");
+        opt.value = d.doc_id;
+        opt.textContent = `${d.title} (${d.policy_code})`;
+        docSelect.append(opt);
+      }
+    })
+    .catch(() => { source.innerHTML = '<p class="empty">Could not load the policy text.</p>'; });
+
+  docSelect.addEventListener("change", () => { if (docSelect.value) showDoc(docSelect.value, null); });
+
+  // Render a section body: "- " lines become list items, other lines paragraphs, **x** bold.
+  // Quotes are exact substrings of the body, so they are wrapped in markers before escaping
+  // and turned into <mark> afterwards.
+  function renderBody(body, quotes, activeQuote) {
+    let text = body;
+    const sorted = [...new Set(quotes)].sort((a, b) => b.length - a.length);
+    for (const q of sorted) {
+      const tag = q === activeQuote ? "\u0003" : "\u0001";
+      text = text.split(q).join(tag + q + "\u0002");
+    }
+    const lines = text.split("\n");
+    let html = "", inList = false;
+    for (const raw of lines) {
+      const line = raw.trimEnd();
+      const isBullet = line.startsWith("- ");
+      if (isBullet && !inList) { html += "<ul>"; inList = true; }
+      if (!isBullet && inList) { html += "</ul>"; inList = false; }
+      if (!line.trim()) continue;
+      const content = bold(escapeHtml(isBullet ? line.slice(2) : line));
+      html += isBullet ? `<li>${content}</li>` : `<p>${content}</p>`;
+    }
+    if (inList) html += "</ul>";
+    return html
+      .replaceAll("\u0003", '<mark class="active">')
+      .replaceAll("\u0001", "<mark>")
+      .replaceAll("\u0002", "</mark>");
+  }
+
+  function showDoc(docId, active) {
+    const d = docs[docId];
+    if (!d) { source.innerHTML = '<p class="empty">That policy could not be found.</p>'; return; }
+    docSelect.value = docId;
+    const cited = lastCitations.filter((c) => c.doc_id === docId);
+    let html = `<h3 class="doc-title">${escapeHtml(d.title)}</h3><p class="doc-code">Policy ${escapeHtml(d.policy_code)} · ${escapeHtml(d.doc_id)}</p>`;
+    for (const s of d.sections) {
+      const quotes = cited.filter((c) => c.section === s.number).map((c) => c.quote);
+      const isActive = active && active.section === s.number;
+      html += `<div class="section${quotes.length ? " cited" : ""}" id="sec-${escapeHtml(s.number)}">` +
+        `<h3>${escapeHtml(s.number)}. ${escapeHtml(s.title)}</h3>` +
+        renderBody(s.body, quotes, isActive ? active.quote : null) + "</div>";
+    }
+    source.innerHTML = html;
+    const target = source.querySelector("mark.active") || (active && source.querySelector(`#sec-${CSS.escape(active.section)}`));
+    // Scroll inside the panel only, so the page (and the answer) stays where it is.
+    source.scrollTop = 0;
+    if (target && source.scrollHeight > source.clientHeight) {
+      const top = target.offsetTop - source.clientHeight / 2 + target.offsetHeight / 2;
+      source.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    }
+  }
+
+  // ---------------------------------------------------------------- asking
+  input.addEventListener("input", () => { $("count").textContent = input.value.length; });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
+  });
+  document.querySelectorAll(".examples button").forEach((b) => b.addEventListener("click", () => {
+    input.value = b.textContent;
+    $("count").textContent = input.value.length;
+    form.requestSubmit();
+  }));
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const question = input.value;
+    if (!question.trim()) { input.focus(); return; }
+    btn.disabled = true;
+    result.innerHTML = '<p class="loading">Searching the policies…</p>';
+    try {
+      const res = await fetch("/ask/debug", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ question }),
+      });
+      let data = null;
+      try { data = await res.json(); } catch { /* non-JSON body */ }
+      if (!res.ok) {
+        showError(res.status, data && data.error);
+      } else {
+        showAnswer(data);
+      }
+    } catch {
+      showError(0, "Could not reach the service. Is it still running?");
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  // A refusal or an error has no citations: drop the previous answer's highlights.
+  function clearSource(message) {
+    docSelect.value = "";
+    source.innerHTML = `<p class="empty">${escapeHtml(message)}</p>`;
+  }
+
+  function showError(status, message) {
+    lastCitations = [];
+    clearSource("No citations for this question.");
+    const what = status === 422 ? "That question can't be sent"
+      : status ? "The service failed to answer (this is an error, not a refusal)"
+      : "Connection problem";
+    result.innerHTML = `<span class="status error">Error${status ? " " + status : ""}</span>` +
+      `<p class="answer">${escapeHtml(what)}</p>` +
+      `<p class="why">${escapeHtml(message || "Unknown error")}</p>`;
+  }
+
+  function showAnswer(data) {
+    lastCitations = data.citations || [];
+    let html;
+    if (data.answered) {
+      html = `<span class="status ok">Answered</span>` +
+        `<p class="answer">${bold(escapeHtml(data.answer)).replace(/\n/g, "<br>")}</p>` +
+        `<h2 style="margin-top:14px">Citations (${lastCitations.length})</h2><ul class="cites">` +
+        lastCitations.map((c, i) => {
+          const d = docs[c.doc_id];
+          const sec = d && d.sections.find((s) => s.number === c.section);
+          const where = `${d ? d.title : c.doc_id} · §${c.section}${sec ? " " + sec.title : ""}`;
+          return `<li><button type="button" class="cite" data-i="${i}" aria-pressed="false">` +
+            `<span class="where">${escapeHtml(where)}</span>` +
+            `<span class="quote">“${escapeHtml(plain(c.quote))}”</span></button></li>`;
+        }).join("") + "</ul>";
+    } else {
+      const g = data.gate || {};
+      const why = g.passed === false
+        ? `No policy section was close enough to the question (best match ${fmt(g.max_dense)}, threshold ${fmt(g.threshold)}), so the model was not called.`
+        : "The model found no supporting text in the retrieved policy sections.";
+      html = `<span class="status refused">Not covered</span>` +
+        `<p class="answer">${escapeHtml(data.answer)}</p><p class="why">${escapeHtml(why)}</p>`;
+      clearSource("No citations: the policies don't cover this question.");
+    }
+    // Name the model only when it was actually called (the gate can refuse before that).
+    const modelCalled = data.model && !(data.gate && data.gate.passed === false);
+    html += `<p class="meta">${data.latency_ms != null ? (data.latency_ms / 1000).toFixed(2) + " s" : ""}` +
+      `${modelCalled ? " · " + escapeHtml(data.model) : ""}</p>` + retrievalTable(data.retrieval || []);
+    result.innerHTML = html;
+
+    result.querySelectorAll(".cite").forEach((b) => b.addEventListener("click", () => {
+      result.querySelectorAll(".cite").forEach((x) => x.setAttribute("aria-pressed", "false"));
+      b.setAttribute("aria-pressed", "true");
+      const c = lastCitations[Number(b.dataset.i)];
+      showDoc(c.doc_id, c);
+    }));
+    if (lastCitations.length) {
+      result.querySelector(".cite").setAttribute("aria-pressed", "true");
+      showDoc(lastCitations[0].doc_id, lastCitations[0]);
+    }
+  }
+
+  const fmt = (n) => typeof n === "number" ? n.toFixed(2) : "?";
+
+  function retrievalTable(hits) {
+    if (!hits.length) return "";
+    const rows = hits.map((h, i) => `<tr><td class="num">${i + 1}</td><td>${escapeHtml(h.section)}</td>` +
+      `<td>${escapeHtml(h.title)}</td><td class="num">${fmt(h.dense)}</td><td class="num">${fmt(h.bm25)}</td></tr>`).join("");
+    return `<details><summary>Retrieved sections (${hits.length}), hybrid search</summary>` +
+      `<table><thead><tr><th>#</th><th>Section</th><th>Title</th><th>Dense</th><th>BM25</th></tr></thead>` +
+      `<tbody>${rows}</tbody></table></details>`;
+  }
+})();
+</script>
+</body>
+</html>
